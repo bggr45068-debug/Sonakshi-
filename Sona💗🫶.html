@@ -1,0 +1,308 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Journey of the Heart</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Poppins:wght@400;700&display=swap');
+
+        :root {
+            --primary-color: #ff69b4; /* Hot Pink */
+            --secondary-color: #8a2be2; /* Blue Violet */
+            --text-color: #fff;
+            --background-start: #0a011a;
+            --background-end: #2c004a;
+        }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            background: linear-gradient(135deg, var(--background-start), var(--background-end));
+            color: var(--text-color);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            margin: 0;
+            overflow: hidden;
+            text-align: center;
+            position: relative;
+        }
+
+        .stars {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 1;
+        }
+
+        .star {
+            position: absolute;
+            background-color: var(--secondary-color);
+            border-radius: 50%;
+            animation: twinkle linear infinite;
+        }
+
+        @keyframes twinkle {
+            0% { transform: scale(0); opacity: 0; }
+            50% { transform: scale(1); opacity: 1; }
+            100% { transform: scale(0); opacity: 0; }
+        }
+        
+        /* The main content container */
+        .container {
+            position: relative;
+            z-index: 10;
+            padding: 2rem;
+            border-radius: 15px;
+            width: 90%;
+            max-width: 500px;
+            background: rgba(0, 0, 0, 0.4);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            box-shadow: 0 4px 30px rgba(0, 0, 0, 0.2);
+        }
+
+        h1, h2 {
+            font-weight: 700;
+            background: linear-gradient(90deg, var(--primary-color), var(--secondary-color));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            font-size: 2rem;
+            margin-bottom: 1rem;
+        }
+
+        p {
+            font-size: 1.1rem;
+            color: #ccc;
+        }
+        
+        .heart {
+            font-size: 6rem;
+            color: var(--primary-color);
+            cursor: pointer;
+            transition: transform 0.3s ease, color 0.3s ease;
+            animation: pulse 1.5s infinite;
+        }
+
+        .heart-tappable {
+            display: flex;
+            justify-content: center;
+            gap: 1.5rem;
+            margin-top: 2rem;
+        }
+
+        .heart-tappable .heart {
+            font-size: 4rem;
+            animation: heart-tap 0.5s ease-out;
+        }
+
+        @keyframes pulse {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.1); }
+        }
+
+        @keyframes heart-tap {
+            0% { transform: scale(1); }
+            50% { transform: scale(1.2); }
+            100% { transform: scale(1); }
+        }
+        
+        .input-container {
+            margin-top: 2rem;
+            display: none;
+        }
+
+        input[type="text"] {
+            width: 80%;
+            padding: 12px;
+            border: 2px solid var(--secondary-color);
+            border-radius: 50px;
+            background: rgba(255, 255, 255, 0.1);
+            color: var(--text-color);
+            font-size: 1rem;
+            text-align: center;
+            margin-bottom: 1rem;
+        }
+
+        input[type="text"]::placeholder {
+            color: rgba(255, 255, 255, 0.5);
+        }
+
+        .button {
+            padding: 12px 24px;
+            border: none;
+            border-radius: 50px;
+            background: linear-gradient(90deg, var(--primary-color), var(--secondary-color));
+            color: #fff;
+            font-weight: 700;
+            font-size: 1rem;
+            cursor: pointer;
+            transition: transform 0.2s ease, box-shadow 0.2s ease;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
+        }
+
+        .button:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(0, 0, 0, 0.3);
+        }
+        
+        .message-screen {
+            display: none;
+        }
+
+        .hearts-to-tap {
+            display: none;
+        }
+
+        .final-message {
+            display: none;
+            padding: 2rem;
+            background: rgba(0, 0, 0, 0.5);
+            border-radius: 15px;
+        }
+
+        .final-message h2 {
+            font-size: 1.8rem;
+        }
+
+        .final-message p {
+            font-size: 1.2rem;
+            line-height: 1.5;
+        }
+
+        /* Responsive adjustments */
+        @media (max-width: 600px) {
+            h1, h2 { font-size: 1.5rem; }
+            .heart { font-size: 4rem; }
+            .heart-tappable .heart { font-size: 3rem; }
+            .container { padding: 1rem; }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="stars" id="stars-container"></div>
+    
+    <div class="container" id="screen-start">
+        <p>Tap the heart to begin your journey</p>
+        <div class="heart" id="start-heart">❤️</div>
+    </div>
+    
+    <div class="container input-container" id="screen-name">
+        <h2>What's your beautiful name?</h2>
+        <input type="text" id="name-input" placeholder="Type your name here...">
+        <button class="button" id="continue-journey">Continue Journey ✨</button>
+    </div>
+    
+    <div class="container message-screen" id="screen-hearts">
+        <h2 id="greeting-name">Hiee, Sonakshi!</h2>
+        <p>Click these hearts! 💖</p>
+        <p>Hearts remaining: <span id="hearts-remaining-count">3</span></p>
+        <div class="heart-tappable" id="hearts-to-click">
+            <div class="heart heart-clickable">❤️</div>
+            <div class="heart heart-clickable">❤️</div>
+            <div class="heart heart-clickable">❤️</div>
+        </div>
+    </div>
+    
+    <div class="container final-message" id="screen-final">
+        <h2 id="final-question">Are you a magnet?? 🧲</h2>
+        <p id="final-reason">It's just weird, because you attract my Heart a lot</p>
+        <p id="final-love-message">"Mmmm.. I.. Yes, I'm so lucky to have a bestie Sonakshiii! 🥰💝😍"🥰💝😍Teri muskurahat meri rooh ko chhoo jaati hai,
+Teri aankhon ki chamak dil me roshni jagati hai.
+
+Tere chehre ka noor chand se bhi pyara hai,
+Tera saath har gham ko aasaan bana deta hai.
+
+Tere bina zindagi adhoori si lagti hai,
+Tu saath ho to har manzil roshni se jagti hai.
+
+Sonakshi, tu hai meri duaon ka inaam,
+Meri duniya, meri khushi, aur mera sabse pyara armaan. ✨</p>
+        <div class="">
+            <div class="heart" id="">
+                <img src="https://em-content.zobj.net/source/google/354/heart-with-ribbon_1f49d.png" alt="Heart with bow" style="width: 100px; height: auto;">
+            </div>
+        </div>
+        <button class="button" id="play-song-button">Play Romantic Song</button>
+    </div>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            const startHeart = document.getElementById('start-heart');
+            const screenStart = document.getElementById('screen-start');
+            const screenName = document.getElementById('screen-name');
+            const screenHearts = document.getElementById('screen-hearts');
+            const screenFinal = document.getElementById('screen-final');
+            const nameInput = document.getElementById('name-input');
+            const continueButton = document.getElementById('continue-journey');
+            const heartsContainer = document.getElementById('hearts-to-click');
+            const heartsRemainingSpan = document.getElementById('hearts-remaining-count');
+            const greetingName = document.getElementById('greeting-name');
+            const playSongButton = document.getElementById('play-song-button');
+            const starsContainer = document.getElementById('stars-container');
+
+            // --- Star Animation ---
+            function createStars() {
+                const numStars = 100;
+                for (let i = 0; i < numStars; i++) {
+                    const star = document.createElement('div');
+                    star.className = 'star';
+                    star.style.width = `${Math.random() * 3 + 1}px`;
+                    star.style.height = star.style.width;
+                    star.style.left = `${Math.random() * 100}vw`;
+                    star.style.top = `${Math.random() * 100}vh`;
+                    star.style.animationDelay = `${Math.random() * 5}s`;
+                    starsContainer.appendChild(star);
+                }
+            }
+            createStars();
+            
+            // --- Navigation Logic ---
+            startHeart.addEventListener('click', () => {
+                screenStart.style.display = 'none';
+                screenName.style.display = 'block';
+            });
+            
+            continueButton.addEventListener('click', () => {
+                const name = nameInput.value.trim();
+                if (name) {
+                    greetingName.textContent = `Hiee, ${name}!`;
+                    screenName.style.display = 'none';
+                    screenHearts.style.display = 'block';
+                } else {
+                    alert('Please enter your name to continue.');
+                }
+            });
+
+            // --- Hearts Tapping Logic ---
+            let heartsRemaining = 3;
+            heartsContainer.addEventListener('click', (event) => {
+                if (event.target.classList.contains('heart-clickable') && heartsRemaining > 0) {
+                    event.target.style.display = 'none';
+                    heartsRemaining--;
+                    heartsRemainingSpan.textContent = heartsRemaining;
+
+                    if (heartsRemaining === 0) {
+                        setTimeout(() => {
+                            screenHearts.style.display = 'none';
+                            screenFinal.style.display = 'block';
+                        }, 500);
+                    }
+                }
+            });
+
+            // --- Romantic Song Button ---
+            playSongButton.addEventListener('click', () => {
+                // You can add code here to play a song.
+                // For example, using the <audio> tag or a a simple alert
+                alert('Playing a romantic song... 🎶');
+            });
+        });
+    </script>
+</body>
+</html>
